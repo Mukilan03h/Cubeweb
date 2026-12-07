@@ -28,7 +28,7 @@ export default function HeroHome() {
               data-aos="zoom-y-out"
             >
               <a
-                href="#arivu"
+                href="/#arivu"
                 className="group inline-flex items-center gap-2 py-1.5 text-sm font-medium text-gray-700"
               >
                 <Image src={CubeMark} width={20} height={20} alt="" />
@@ -70,7 +70,7 @@ export default function HeroHome() {
                 >
                   <a
                     className="btn group mb-4 w-full bg-linear-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow-sm hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
-                    href="#contact"
+                    href="/contact"
                   >
                     <span className="relative inline-flex items-center">
                       Get Started{" "}
@@ -81,7 +81,7 @@ export default function HeroHome() {
                   </a>
                   <a
                     className="btn w-full bg-white text-gray-800 shadow-sm hover:bg-gray-50 sm:ml-4 sm:w-auto"
-                    href="#services"
+                    href="/services"
                   >
                     Our Services
                   </a>

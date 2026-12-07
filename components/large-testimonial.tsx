@@ -1,16 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import CubeMark from "@/public/brand/cube-mark.png";
 
-const stats = [
-  ["70+", "Projects"],
-  ["40+", "Happy clients"],
-  ["50+", "Collaborations"],
-  ["98%", "Client satisfaction"],
-];
 
 export default function LargeTestimonial() {
   return (
-    <section id="about" className="scroll-mt-24">
+    <section className="scroll-mt-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="py-12 md:py-20">
           <div className="space-y-3 text-center">
@@ -43,14 +38,11 @@ export default function LargeTestimonial() {
               <span className="text-blue-600">KSR Kalvi Nagar, Tiruchengode</span>
             </div>
           </div>
-          <dl className="mt-12 grid grid-cols-2 gap-6 border-y py-8 text-center [border-image:linear-gradient(to_right,transparent,var(--color-slate-200),transparent)1] md:grid-cols-4">
-            {stats.map(([n, l]) => (
-              <div key={l}>
-                <dt className="text-3xl font-bold text-blue-600">{n}</dt>
-                <dd className="text-sm text-gray-600">{l}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8 text-center">
+            <Link href="/about" className="btn-sm bg-white text-gray-800 shadow-sm ring-1 ring-gray-200 hover:bg-gray-50">
+              Learn about us <span className="ml-1 text-blue-500">-&gt;</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

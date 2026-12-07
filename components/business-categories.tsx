@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import CubeMark from "@/public/brand/cube-mark.png";
 
@@ -252,6 +253,11 @@ export default function BusinessCategories() {
                 </div>
               </article>
             </div>
+          </div>
+          <div className="text-center">
+            <Link href="/services" className="btn bg-white text-gray-800 shadow-sm hover:bg-gray-50">
+              Explore all seven services <span className="ml-1 text-blue-500">-&gt;</span>
+            </Link>
           </div>
         </div>
       </div>

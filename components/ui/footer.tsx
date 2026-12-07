@@ -1,4 +1,6 @@
+import Link from "next/link";
 import Logo from "./logo";
+import { contact } from "@/lib/site";
 
 const SITE = "https://www.cubeaisolutions.com";
 
@@ -6,22 +8,24 @@ const columns: { title: string; links: [string, string][] }[] = [
   {
     title: "Company",
     links: [
-      ["About us", `${SITE}/about`],
-      ["Products", `${SITE}/products`],
-      ["Foundational Model", `${SITE}/arivu-llm`],
-      ["Careers", `${SITE}/career`],
-      ["Insights", `${SITE}/insights`],
+      ["About us", "/about"],
+      ["Services", "/services"],
+      ["Opportunities", "/opportunities"],
+      ["Careers", "/opportunities#openings"],
+      ["Insights", "/insights"],
+      ["Contact", "/contact"],
     ],
   },
   {
     title: "Services",
     links: [
-      ["AI & ML Solutions", `${SITE}/services/artificial-intelligence-machine-learning-agent`],
-      ["Data Analytics", `${SITE}/services/artificial-intelligence-data-analysis`],
-      ["Vision AI", `${SITE}/services/vision-ai`],
-      ["Cyber Tech Innovation", `${SITE}/services/cyber-tech-innovation`],
-      ["Data & Cloud Engineering", `${SITE}/services/data-cloud-engineering`],
-    ],
+      ["AI & ML Solutions", "aima"],
+      ["Data Analytics", "aida"],
+      ["Vision AI", "vision-ai"],
+      ["Cyber Tech Innovation", "cyti"],
+      ["Embedded Systems & IoT", "cubebotics"],
+      ["Data & Cloud Engineering", "dce"],
+    ].map(([label, id]) => [label, `/services#${id}`] as [string, string]),
   },
   {
     title: "Legal",
@@ -55,7 +59,7 @@ export default function Footer({ border = false }: { border?: boolean }) {
                 contact@cubeaisolutions.com
               </a>
               <a className="block hover:text-gray-900" href="tel:+919486938781">+91 94869 38781</a>
-              <span className="block">KSR Kalvi Nagar, Tiruchengode, Tamil Nadu 637215</span>
+              <span className="block">{contact.address.join(", ")}</span>
             </address>
           </div>
 
@@ -65,9 +69,15 @@ export default function Footer({ border = false }: { border?: boolean }) {
               <ul className="space-y-2 text-sm">
                 {c.links.map(([label, href]) => (
                   <li key={label}>
-                    <a className="text-gray-600 transition hover:text-gray-900" href={href} target="_blank" rel="noreferrer">
-                      {label}
-                    </a>
+                    {href.startsWith("http") ? (
+                      <a className="text-gray-600 transition hover:text-gray-900" href={href} target="_blank" rel="noreferrer">
+                        {label}
+                      </a>
+                    ) : (
+                      <Link className="text-gray-600 transition hover:text-gray-900" href={href}>
+                        {label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -76,8 +86,15 @@ export default function Footer({ border = false }: { border?: boolean }) {
 
           <div className="text-sm text-gray-600 sm:col-span-12 lg:col-span-2">
             <h3 className="mb-2 font-medium text-gray-900">Business hours</h3>
-            <p>Mon – Sat: 9 AM – 6 PM</p>
-            <p>Sunday: Closed</p>
+            {contact.hours.map((h) => (
+              <p key={h}>{h}</p>
+            ))}
+            <h3 className="mb-2 mt-5 font-medium text-gray-900">Follow</h3>
+            {contact.social.map(([label, href]) => (
+              <a key={label} className="block hover:text-gray-900" href={href} target="_blank" rel="noreferrer">
+                {label}
+              </a>
+            ))}
           </div>
         </div>
         <p className="pb-6 text-sm text-gray-500">

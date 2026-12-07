@@ -1,42 +1,41 @@
 import Image from "next/image";
+import Parallax from "@/components/parallax";
 
 import Stripes from "@/public/images/stripes.svg";
 
 export default function PageIllustration() {
   return (
     <>
-      {/* Stripes illustration */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 -translate-x-1/2 transform"
+      {/* Stripes illustration — drifts slowest, furthest back */}
+      <Parallax
+        speed={0.3}
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 -translate-x-1/2"
         aria-hidden="true"
       >
-        <Image
-          className="max-w-none"
-          src={Stripes}
-          width={768}
-          alt="Stripes"
-          priority
-        />
-      </div>
-      {/* Circles */}
-      <div
+        <Image className="max-w-none" src={Stripes} width={768} alt="" priority />
+      </Parallax>
+      {/* Glowing circles — each at its own depth */}
+      <Parallax
+        speed={-0.2}
         className="pointer-events-none absolute -top-32 left-1/2 ml-[580px] -translate-x-1/2"
         aria-hidden="true"
       >
         <div className="h-80 w-80 rounded-full bg-linear-to-tr from-blue-500 opacity-50 blur-[160px]" />
-      </div>
-      <div
+      </Parallax>
+      <Parallax
+        speed={0.15}
         className="pointer-events-none absolute left-1/2 top-[420px] ml-[380px] -translate-x-1/2"
         aria-hidden="true"
       >
         <div className="h-80 w-80 rounded-full bg-linear-to-tr from-blue-500 to-gray-900 opacity-50 blur-[160px]" />
-      </div>
-      <div
+      </Parallax>
+      <Parallax
+        speed={-0.3}
         className="pointer-events-none absolute left-1/2 top-[640px] -ml-[300px] -translate-x-1/2"
         aria-hidden="true"
       >
         <div className="h-80 w-80 rounded-full bg-linear-to-tr from-blue-500 to-gray-900 opacity-50 blur-[160px]" />
-      </div>
+      </Parallax>
     </>
   );
 }
