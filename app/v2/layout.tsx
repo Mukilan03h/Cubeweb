@@ -17,10 +17,9 @@ const serif = Newsreader({
   display: "swap",
 });
 
-// Runs before first paint: skip the splash if it was already seen this session,
-// if the visitor prefers reduced motion, or with ?nosplash.
+// Runs before first paint: skip the splash if the visitor prefers reduced motion, or with ?nosplash.
 // It adds a style rule instead of a class on <html>, so React hydration is not disturbed.
-const splashGate = `try{if(sessionStorage.getItem("cubeai-splash-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]nosplash/.test(location.search)){window.__ui2NoSplash=1;var s=document.createElement("style");s.textContent=".ui2-splash{display:none!important}";document.head.appendChild(s)}}catch(e){}`;
+const splashGate = `try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||/[?&]nosplash/.test(location.search)){window.__ui2NoSplash=1;var s=document.createElement("style");s.textContent=".ui2-splash{display:none!important}";document.head.appendChild(s)}}catch(e){}`;
 
 export const metadata = {
   title: { default: "CubeAI Solutions — AI that transforms businesses", template: "%s — CubeAI Solutions" },

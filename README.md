@@ -29,7 +29,7 @@ the site and leaves the original UI untouched.
 - Code: `app/v2/` (pages and layout), `components/v2/` (header, footer, splash, sections), `lib/v2.ts` (link helper).
 - Look: warm cream and near-black text, Newsreader serif headings, Onest body text, grey "studio" panels.
   The colours are scoped to the `.ui2` wrapper in `app/v2/v2.css`, so they do not affect the original pages.
-- Splash screen: GENKUB waves hello on the first visit of a browser session, then the page appears.
+- Splash screen: GENKUB waves hello every time a page is loaded or refreshed (not when moving between pages), then the page appears.
   It is skipped for visitors who prefer reduced motion. Add `?nosplash` to skip it, or `?splash=hold` to keep it open.
 - Home hero: NEXBOT follows the cursor. A still image shows while the 3D scene loads, or if WebGL is unavailable.
 - 3D robots are rendered with three.js (no Spline runtime, so no badge). Files are in `public/robots/`:

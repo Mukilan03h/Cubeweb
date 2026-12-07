@@ -6,13 +6,13 @@ import Mark from "@/public/brand/cube-mark.png";
 import Robot3D from "./robot-3d";
 import Genkub from "@/public/robots/genkub-poster.webp";
 
-const KEY = "cubeai-splash-seen";
 const MIN_MS = 2800; // let the robot finish a wave
 const MAX_MS = 7000; // never hold visitors longer than this
 
 /**
  * Opening screen: GENKUB waves hello, then the screen wipes upward to reveal the page.
- * Shown once per browser session; skipped for reduced motion (see the inline script in the layout).
+ * Shown on every full page load (including refresh), not on in-site navigation;
+ * skipped for reduced motion (see the inline script in the layout).
  */
 export default function Splash() {
   const [state, setState] = useState<"show" | "leaving" | "gone">("show");
@@ -29,9 +29,6 @@ export default function Splash() {
       return;
     }
     started.current = performance.now();
-    try {
-      sessionStorage.setItem(KEY, "1");
-    } catch {}
     document.documentElement.style.overflow = "hidden";
     // ?splash=hold keeps the screen open (for reviewing it).
     const hold = /[?&]splash=hold/.test(location.search);
