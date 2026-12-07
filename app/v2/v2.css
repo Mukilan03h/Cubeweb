@@ -1,0 +1,105 @@
+/* New UI theme. Scoped to .ui2 so the original site is unaffected.
+   Tailwind utilities read these variables, so gray-*, blue-* and font-* classes
+   inside .ui2 pick up the warm palette and the new fonts. */
+.ui2 {
+  --color-gray-50: #fbfaf6;
+  --color-gray-100: #f4f2ec;
+  --color-gray-200: #ece9e0;
+  --color-gray-300: #dcd8cc;
+  --color-gray-400: #aaa59a;
+  --color-gray-500: #8c887e;
+  --color-gray-600: #6b675e;
+  --color-gray-700: #56524a;
+  --color-gray-800: #34312a;
+  --color-gray-900: #1c1a15;
+  --color-gray-950: #12110d;
+
+  /* CubeAI blue, softened for the warm palette */
+  --color-blue-50: #eef2f9;
+  --color-blue-100: #dde5f3;
+  --color-blue-200: #bccbe6;
+  --color-blue-300: #95acd5;
+  --color-blue-400: #6d8cc2;
+  --color-blue-500: #4f70ad;
+  --color-blue-600: #3d5c98;
+  --color-blue-700: #314a7c;
+
+  --font-inter: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+
+  background: var(--color-gray-50);
+  color: var(--color-gray-900);
+  font-family: var(--font-inter);
+  letter-spacing: -0.006em;
+}
+
+.ui2 h1,
+.ui2 h2,
+.ui2 .display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.ui2 ::selection {
+  background: #dde5f3;
+}
+
+/* Reveal on scroll */
+.ui2 [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.ui2 [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Marquee */
+@keyframes ui2-marquee {
+  to { transform: translateX(-50%); }
+}
+.ui2 .marquee {
+  animation: ui2-marquee 45s linear infinite;
+}
+
+/* Soft float for the cards over the studio panels */
+@keyframes ui2-float {
+  50% { transform: translateY(-8px); }
+}
+.ui2 .float-slow { animation: ui2-float 7s ease-in-out infinite; }
+.ui2 .float-slower { animation: ui2-float 9s ease-in-out infinite 1s; }
+
+/* Splash screen */
+.ui2-splash {
+  transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.4s ease 0.6s;
+  clip-path: inset(0 0 0 0);
+}
+.ui2-splash.is-leaving {
+  clip-path: inset(0 0 100% 0);
+}
+@keyframes ui2-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ui2-splash .bar {
+  transform-origin: left;
+  animation: ui2-progress 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes ui2-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.ui2-splash .rise { animation: ui2-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui2 [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  .ui2 .marquee, .ui2 .float-slow, .ui2 .float-slower { animation: none; }
+}

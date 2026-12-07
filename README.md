@@ -21,6 +21,23 @@ customized with CubeAI branding and content from www.cubeaisolutions.com.
 | `/insights` | Filterable article list; `/insights/[slug]` renders each article |
 | `/contact` | Contact form, details, Google Map |
 
+## New UI (`/v2`)
+
+A second design lives under `/v2` (for example `/v2`, `/v2/services`, `/v2/arivu-llm`). It covers every page of
+the site and leaves the original UI untouched.
+
+- Code: `app/v2/` (pages and layout), `components/v2/` (header, footer, splash, sections), `lib/v2.ts` (link helper).
+- Look: warm cream and near-black text, Newsreader serif headings, Onest body text, grey "studio" panels.
+  The colours are scoped to the `.ui2` wrapper in `app/v2/v2.css`, so they do not affect the original pages.
+- Splash screen: GENKUB waves hello on the first visit of a browser session, then the page appears.
+  It is skipped for visitors who prefer reduced motion. Add `?nosplash` to skip it, or `?splash=hold` to keep it open.
+- Home hero: NEXBOT follows the cursor. A still image shows while the 3D scene loads, or if WebGL is unavailable.
+- 3D scenes are served from `public/spline/`. Both are CC BY 4.0, and the footer credits their authors:
+  [NEXBOT](https://community.spline.design/file/615b9422-9985-43f6-8593-d7d7bc3b0be1) by aximoris and
+  [GENKUB](https://community.spline.design/file/8cfb6748-f3dd-44dd-89fb-f46c7ab4186e) by kubrakgv.
+  Keep those credits if the scenes stay. The scenes were exported on Spline's free plan, so they show a
+  "Built with Spline" badge; removing it needs your own export from a paid Spline account.
+
 ## Where content lives
 
 - `lib/site.ts` — contact details, services, products, industries, roles, internships, webinars.
