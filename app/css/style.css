@@ -9,6 +9,8 @@
 }
 
 @theme {
+  --font-tamil: 'Noto Sans Tamil', sans-serif;
+
   --font-inter: Inter, sans-serif;
   --font-mono: Roboto Mono, monospace;
 
