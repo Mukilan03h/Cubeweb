@@ -53,19 +53,14 @@ export default function ArivuSection() {
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/contact"
+                href="/contact?topic=ARIVU%20LLM%20partnership"
                 className="btn bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:from-blue-700"
               >
                 Partner with us
               </Link>
-              <a
-                href="https://www.cubeaisolutions.com/arivu-llm"
-                target="_blank"
-                rel="noreferrer"
-                className="btn bg-white text-gray-800 shadow-sm hover:bg-gray-50"
-              >
+              <Link href="/arivu-llm" className="btn bg-white text-gray-800 shadow-sm hover:bg-gray-50">
                 Discover ARIVU LLM
-              </a>
+              </Link>
             </div>
           </div>
 

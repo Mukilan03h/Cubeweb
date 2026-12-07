@@ -9,10 +9,10 @@ const columns: { title: string; links: [string, string][] }[] = [
     title: "Company",
     links: [
       ["About us", "/about"],
-      ["Services", "/services"],
+      ["Products", "/products"],
+      ["Foundation models", "/foundation-models"],
+      ["Careers", "/careers"],
       ["Opportunities", "/opportunities"],
-      ["Careers", "/opportunities#openings"],
-      ["Insights", "/insights"],
       ["Contact", "/contact"],
     ],
   },
@@ -25,14 +25,18 @@ const columns: { title: string; links: [string, string][] }[] = [
       ["Cyber Tech Innovation", "cyti"],
       ["Embedded Systems & IoT", "cubebotics"],
       ["Data & Cloud Engineering", "dce"],
-    ].map(([label, id]) => [label, `/services#${id}`] as [string, string]),
+      ["Future Technology", "tech-solution"],
+    ].map(([label, id]) => [label, `/services/${id}`] as [string, string]),
   },
   {
-    title: "Legal",
+    title: "Resources",
     links: [
-      ["Privacy Policy", `${SITE}/privacy-policy`],
-      ["Terms & Conditions", `${SITE}/terms-of-service`],
-      ["Cookie Policy", `${SITE}/privacy-policy`],
+      ["Insights", "/insights"],
+      ["ARIVU LLM", "/arivu-llm"],
+      ["Internships", "/internships"],
+      ["Webinars", "/webinars"],
+      ["AI solutions guide", "/solutions/ai-solutions"],
+      ["Enterprise software guide", "/solutions/enterprise-software"],
     ],
   },
 ];
@@ -97,9 +101,13 @@ export default function Footer({ border = false }: { border?: boolean }) {
             ))}
           </div>
         </div>
-        <p className="pb-6 text-sm text-gray-500">
-          &copy; 2026 CubeAI Solutions Pvt. Ltd. All rights reserved.
-        </p>
+        <div className="flex flex-col gap-2 pb-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; 2026 CubeAI Solutions Pvt. Ltd. All rights reserved.</p>
+          <p className="text-gray-400">Secure systems · Scalable architecture · Long-term technology partnership</p>
+          <a className="hover:text-gray-900" href={`${SITE}/privacy-policy`} target="_blank" rel="noreferrer">
+            Privacy Policy
+          </a>
+        </div>
       </div>
 
       {/* Big text */}

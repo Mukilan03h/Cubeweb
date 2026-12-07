@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./logo";
-import { nav } from "@/lib/site";
+import { mobileNav, nav } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname();
@@ -23,7 +23,7 @@ export default function Header() {
             <Logo />
           </div>
 
-          <nav className="hidden lg:block" aria-label="Main">
+          <nav className="hidden xl:block" aria-label="Main">
             <ul className="flex items-center gap-1 text-sm font-medium">
               {nav.map(([label, href]) => (
                 <li key={href}>
@@ -52,7 +52,7 @@ export default function Header() {
             </Link>
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -73,10 +73,10 @@ export default function Header() {
           <nav
             id="mobile-nav"
             aria-label="Main"
-            className="mt-2 rounded-2xl bg-white/95 p-2 shadow-lg ring-1 ring-gray-200/80 backdrop-blur-xs lg:hidden"
+            className="mt-2 rounded-2xl bg-white/95 p-2 shadow-lg ring-1 ring-gray-200/80 backdrop-blur-xs xl:hidden"
           >
-            <ul className="grid gap-1 text-base font-medium">
-              {nav.map(([label, href]) => (
+            <ul className="grid gap-1 text-base font-medium sm:grid-cols-2">
+              {mobileNav.map(([label, href]) => (
                 <li key={href}>
                   <Link
                     href={href}

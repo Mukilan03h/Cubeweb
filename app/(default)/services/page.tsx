@@ -76,12 +76,20 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                    <Link
-                      href={`/contact?service=${encodeURIComponent(s.code)}`}
-                      className="btn-sm mt-8 bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:from-blue-700"
-                    >
-                      Discuss {s.code} <span className="ml-1 text-blue-200">-&gt;</span>
-                    </Link>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      <Link
+                        href={`/services/${s.id}`}
+                        className="btn-sm bg-linear-to-t from-blue-600 to-blue-500 text-white shadow-sm hover:from-blue-700"
+                      >
+                        Explore {s.code} <span className="ml-1 text-blue-200">-&gt;</span>
+                      </Link>
+                      <Link
+                        href={`/contact?service=${encodeURIComponent(s.code)}`}
+                        className="btn-sm bg-white text-gray-800 shadow-sm ring-1 ring-gray-200 hover:bg-gray-50"
+                      >
+                        Discuss {s.code}
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );

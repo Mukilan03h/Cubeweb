@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import CubeMark from "@/public/brand/cube-mark.png";
 import PlanetOverlayImg from "@/public/images/planet-overlay.svg";
 import Parallax from "@/components/parallax";
@@ -63,17 +64,27 @@ export default function FeaturesPlanet() {
           {/* Grid */}
           <div className="grid overflow-hidden sm:grid-cols-2 lg:grid-cols-3 *:relative *:p-6 *:before:absolute *:before:bg-gray-800 *:before:[block-size:100vh] *:before:[inline-size:1px] *:before:[inset-block-start:0] *:before:[inset-inline-start:-1px] *:after:absolute *:after:bg-gray-800 *:after:[block-size:1px] *:after:[inline-size:100vw] *:after:[inset-block-start:-1px] *:after:[inset-inline-start:0] md:*:p-10">
             {products.map((p, i) => (
-              <article key={p.name} id={p.name === "ARIVU LLM" ? "arivu-product" : undefined}>
+              <article key={p.name} className="group">
                 <h3 className="mb-1 flex items-center space-x-2 font-medium text-gray-200">
                   <svg className="shrink-0 fill-blue-500" xmlns="http://www.w3.org/2000/svg" width={16} height={16} aria-hidden="true">
                     <path d={icons[i % icons.length]} />
                   </svg>
-                  <span>{p.name}</span>
+                  <Link href={p.href} className="after:absolute after:inset-0 hover:text-white">
+                    {p.name}
+                  </Link>
                 </h3>
                 <p className="mb-2 text-sm font-medium text-blue-300/90">{p.tagline}</p>
                 <p className="text-[15px] text-gray-400">{p.description}</p>
+                <span className="mt-3 inline-block text-sm font-medium text-blue-400 opacity-0 transition group-hover:opacity-100">
+                  Learn more -&gt;
+                </span>
               </article>
             ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link href="/products" className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15">
+              Explore all products <span className="ml-1 text-blue-300">-&gt;</span>
+            </Link>
           </div>
         </div>
       </div>

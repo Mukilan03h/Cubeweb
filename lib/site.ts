@@ -17,9 +17,24 @@ export const contact = {
 };
 
 export const nav: [string, string][] = [
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["Products", "/products"],
+  ["ARIVU LLM", "/arivu-llm"],
+  ["Opportunities", "/opportunities"],
+  ["Insights", "/insights"],
+  ["Contact", "/contact"],
+];
+
+// The phone menu has room for every section.
+export const mobileNav: [string, string][] = [
   ["Home", "/"],
   ["About", "/about"],
   ["Services", "/services"],
+  ["Products", "/products"],
+  ["ARIVU LLM", "/arivu-llm"],
+  ["Foundation models", "/foundation-models"],
+  ["Careers", "/careers"],
   ["Opportunities", "/opportunities"],
   ["Insights", "/insights"],
   ["Contact", "/contact"],
@@ -166,70 +181,88 @@ export const services: Service[] = [
   },
 ];
 
-export const products: { name: string; tagline: string; description: string }[] = [
+export const products: { name: string; tagline: string; description: string; href: string; image: string }[] = [
   {
     name: "iSpeak™ AI Voice Agent",
     tagline: "AI voice orchestration for CRM, ERP, and contact centers",
     description:
       "Real-time voice orchestration across ERP and CRM workflows, with SOC 2, HIPAA and PCI-ready security and a 16-language voice library.",
+    href: "/products/ispeak-voice-agent",
+    image: "/img/pages/ispeak-ai-voice-agent-enterprise-automation.webp",
   },
   {
     name: "Andromeda CRM",
     tagline: "Agentic AI customer relationship management",
     description:
       "Autonomously manages customer interactions with generative AI, predictive intelligence and automation for faster decisions.",
+    href: "/products/andromeda-crm",
+    image: "/img/pages/andromeda-crm-ai-customer-management.webp",
   },
   {
     name: "Orion ERP",
     tagline: "Self-optimizing ERP with enterprise AI",
     description:
       "Finance, operations, HR and supply chain in one AI-powered ecosystem where every workflow self-optimizes.",
+    href: "/products/orion-erp",
+    image: "/img/pages/orion-erp-enterprise-resource-planning.webp",
   },
   {
     name: "Nebula CDM",
     tagline: "Agentic AI customer data management",
     description:
       "Collects, cleans and analyzes customer data across channels into a single knowledge hub that drives compliance and productivity.",
+    href: "/products/nebula-cdm",
+    image: "/img/pages/nebula-cdm-centralized-data-management.webp",
   },
   {
     name: "Cosmos Orchestration",
     tagline: "Agentic orchestration for enterprise workflows",
     description:
       "Designs, optimizes and synchronizes end-to-end workflows so systems, applications and teams stay in sync.",
+    href: "/products/cosmos-orchestration",
+    image: "/img/pages/cosmos-orchestration-workflow-automation.webp",
   },
   {
     name: "HireFlow",
     tagline: "AI-powered employee management & HRMS",
     description:
       "Recruitment, attendance, payroll, performance and engagement — with AI resume parsing and predictive workforce analytics.",
+    href: "/products/hireflow",
+    image: "/img/pages/unified-business-operations-erp.webp",
   },
   {
     name: "GMS",
     tagline: "Grant lifecycle, allocation & compliance",
     description:
       "Multi-stage grant workflows, real-time fund tracking, automated compliance checks and an AI eligibility advisor.",
+    href: "/products/grant-management-system",
+    image: "/img/pages/smart-city-ai-network-digital-transformation.webp",
   },
   {
     name: "ESAA",
     tagline: "Enterprise search & knowledge graph",
     description:
       "Hybrid semantic search, automated knowledge-graph extraction and multi-turn RAG across secure multi-tenant workspaces.",
+    href: "/products/esaa",
+    image: "/img/pages/sesaa.webp",
   },
   {
     name: "ARIVU LLM",
     tagline: "Tamil-first foundation model",
     description:
       "Language understanding, text generation, voice experiences, knowledge RAG and domain adaptation — built for Tamil.",
+    href: "/arivu-llm",
+    image: "/img/ins-llm.webp",
   },
 ];
 
-export const industries: { name: string; text: string }[] = [
-  { name: "Manufacturing", text: "AI-driven automation, predictive maintenance, and digital twins that maximize throughput and reliability." },
-  { name: "Finance", text: "Transparent risk insights, fraud detection, and compliance automation powered by responsible AI practices." },
-  { name: "Healthcare & Life Sciences", text: "Medical data analytics, AI diagnostics, and patient experience orchestration that respect privacy and ethics." },
-  { name: "Logistics & Telecom", text: "Intelligent routing, performance monitoring, and IoT-enabled visibility for distributed operations." },
-  { name: "Human Resources", text: "AI assistants that streamline talent acquisition, onboarding, and HR operations across global teams." },
-  { name: "Industry Automation", text: "Integrated AI, cloud, and embedded systems orchestration that turns data into action in real time." },
+export const industries: { name: string; text: string; slug: string }[] = [
+  { slug: "manufacturing", name: "Manufacturing", text: "AI-driven automation, predictive maintenance, and digital twins that maximize throughput and reliability." },
+  { slug: "finance", name: "Finance", text: "Transparent risk insights, fraud detection, and compliance automation powered by responsible AI practices." },
+  { slug: "healthcare", name: "Healthcare & Life Sciences", text: "Medical data analytics, AI diagnostics, and patient experience orchestration that respect privacy and ethics." },
+  { slug: "telecom", name: "Logistics & Telecom", text: "Intelligent routing, performance monitoring, and IoT-enabled visibility for distributed operations." },
+  { slug: "hr", name: "Human Resources", text: "AI assistants that streamline talent acquisition, onboarding, and HR operations across global teams." },
+  { slug: "automation", name: "Industry Automation", text: "Integrated AI, cloud, and embedded systems orchestration that turns data into action in real time." },
 ];
 
 export const process: { title: string; text: string }[] = [
@@ -244,21 +277,48 @@ export const technologies = [
   "Spark", "Power BI", "Tableau", "Docker", "Kubernetes", "React", "Node.js", "PostgreSQL", "MongoDB", "FastAPI",
 ];
 
-export const internships = [
+export const internships: { title: string; text: string; skills: string[]; fee: string }[] = [
   {
     title: "Full Stack Intern",
     text: "Build scalable web applications from scratch using modern frontend frameworks and robust backend microservices.",
-    skills: ["React", "Node.js", "System Design"],
+    skills: ["React", "Node.js", "System Design", "Databases"],
+    fee: "₹ 1,000",
   },
   {
     title: "Data Analytics Intern",
     text: "Transform complex raw data into actionable business intelligence through advanced statistical analysis and visualization.",
-    skills: ["Python", "SQL", "PowerBI"],
+    skills: ["Python", "SQL", "PowerBI", "Predictive Modeling"],
+    fee: "₹ 1,000",
   },
   {
     title: "AI Agents Intern",
     text: "Engineer autonomous AI workers and multi-agent orchestration systems using LLMs and agentic frameworks.",
-    skills: ["LangGraph", "AutoGPT", "CrewAI"],
+    skills: ["LangGraph", "AutoGPT", "CrewAI", "Agentic Workflows"],
+    fee: "₹ 1,000",
+  },
+  {
+    title: "Gen-AI Developer Intern",
+    text: "Research and deploy state-of-the-art Generative AI models, RAG systems, and custom LLM interfaces for enterprise.",
+    skills: ["Prompt Engineering", "LangChain", "Vector DBs", "OpenAI API"],
+    fee: "₹ 1,500",
+  },
+  {
+    title: "DevOps Intern",
+    text: "Automate technical infrastructure with high-performance CI/CD pipelines, containerization, and cloud orchestration.",
+    skills: ["Docker", "Kubernetes", "AWS/GCP", "Automation"],
+    fee: "₹ 1,500",
+  },
+  {
+    title: "AI Digital Marketing Intern",
+    text: "Redefine growth strategies by implementing AI for SEO automation, hyper-personalized content, and predictive analytics.",
+    skills: ["AI-SEO", "Copywriting AI", "Growth Hacks", "Analytics"],
+    fee: "₹ 1,000",
+  },
+  {
+    title: "IoT Developer Intern",
+    text: "Bridge the physical and digital world by building smart hardware-software integrations and real-time monitoring ecosystems.",
+    skills: ["Arduino/ESP32", "MQTT", "Embedded C", "Hardware Design"],
+    fee: "₹ 1,000",
   },
 ];
 
@@ -266,14 +326,35 @@ export const webinars = [
   {
     title: "The Future of Enterprise AI",
     date: "June 15, 2025",
-    speaker: "Dr. Jane Smith, Head of AI",
-    topics: ["Scalable AI", "Enterprise Security", "AutoML"],
+    time: "10:00 AM – 11:30 AM IST",
+    speaker: "Dr. Jane Smith, Head of AI Research, CubeAI",
+    text: "Dive deep into the advancements of Agentic AI and how it's reshaping the enterprise landscape.",
+    topics: ["Scalable AI Architecture", "Enterprise Security in AI", "The role of LLMs"],
   },
   {
     title: "Building Real-time Voice Agents",
     date: "July 10, 2025",
-    speaker: "Mark Wilson, Lead Developer",
-    topics: ["WebSockets", "LLMs", "Audio Processing"],
+    time: "4:00 PM – 5:30 PM IST",
+    speaker: "Mark Wilson, Lead Developer, CubeAI",
+    text: "Learn how to build high-performance voice agents using the latest speech-to-text and text-to-speech technologies.",
+    topics: ["WebSockets", "Low Latency Processing", "Audio Analysis"],
+  },
+];
+
+export const recordedWebinars = [
+  {
+    title: "AI in Manufacturing: Case Studies",
+    date: "May 10, 2025",
+    views: "1.2k views",
+    speaker: "Santhiya P",
+    text: "A summary of our 70+ successful AI manufacturing projects.",
+  },
+  {
+    title: "The State of AI in Business",
+    date: "April 20, 2025",
+    views: "2.5k views",
+    speaker: "Shyam Sundar",
+    text: "Identifying the ROI of AI integration for modern businesses.",
   },
 ];
 

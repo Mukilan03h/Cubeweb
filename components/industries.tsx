@@ -1,5 +1,6 @@
 import { industries } from "@/lib/site";
 import Parallax from "@/components/parallax";
+import Link from "next/link";
 
 const stats = [
   ["70+", "Projects", "Delivered across manufacturing, finance, healthcare, and logistics."],
@@ -10,7 +11,7 @@ const stats = [
 
 export default function Industries() {
   return (
-    <section className="relative">
+    <section id="industries" className="relative scroll-mt-24">
       <Parallax speed={-0.2} className="pointer-events-none absolute left-1/2 top-10 -z-10 -ml-[520px]" aria-hidden="true">
         <div className="h-72 w-72 rounded-full bg-blue-500 opacity-25 blur-[140px]" />
       </Parallax>
@@ -47,11 +48,14 @@ export default function Industries() {
 
           <div className="grid gap-px overflow-hidden rounded-2xl bg-gray-200/70 ring-1 ring-gray-200/70 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind, i) => (
-              <div key={ind.name} className="group relative bg-white p-6 transition hover:bg-blue-50/50">
+              <Link key={ind.name} href={`/industries/${ind.slug}`} className="group relative bg-white p-6 transition hover:bg-blue-50/50">
                 <span className="text-xs font-semibold text-blue-500">0{i + 1}</span>
                 <h3 className="mt-1 font-bold text-gray-900">{ind.name}</h3>
                 <p className="mt-2 text-sm text-gray-600">{ind.text}</p>
-              </div>
+                <span className="mt-3 inline-block text-sm font-medium text-blue-600">
+                  Explore {ind.name} <span className="inline-block transition-transform group-hover:translate-x-1">-&gt;</span>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
