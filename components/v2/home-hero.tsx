@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Mark from "@/public/brand/cube-mark.png";
-import SplineScene from "./spline-scene";
+import Robot3D from "./robot-3d";
 import { Arrow, Button, Glass } from "./ui";
 
 // PLACEHOLDER client names — replace with real clients (or logos) before going live.
@@ -55,13 +55,13 @@ export default function HomeHero() {
               aria-hidden="true"
             />
             {/* NEXBOT follows the cursor */}
-            <SplineScene
-              scene="/spline/nexbot.splinecode"
+            <Robot3D
+              robot="nexbot"
               eager
               className="absolute inset-0"
               poster={
                 <Image
-                  src="/spline/nexbot-poster.webp"
+                  src="/robots/nexbot-poster.webp"
                   alt=""
                   fill
                   priority

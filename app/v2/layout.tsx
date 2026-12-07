@@ -32,7 +32,7 @@ export default function V2Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`ui2 ${onest.variable} ${serif.variable} flex min-h-screen flex-col antialiased`}>
       <script dangerouslySetInnerHTML={{ __html: splashGate }} />
-      <link rel="preload" href="/spline/genkub.splinecode" as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href="/robots/genkub.glb" as="fetch" crossOrigin="anonymous" />
       <Splash />
       <Header />
       <main className="grow">{children}</main>

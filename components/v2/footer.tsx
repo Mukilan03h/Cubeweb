@@ -98,7 +98,7 @@ export default function Footer() {
               <a className="underline hover:text-gray-900" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
                 CC BY 4.0
               </a>
-               ·{" "}
+              , adapted for the web ·{" "}
               <a className="underline hover:text-gray-900" href="https://www.cubeaisolutions.com/privacy-policy" target="_blank" rel="noreferrer">
                 Privacy Policy
               </a>

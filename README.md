@@ -32,11 +32,14 @@ the site and leaves the original UI untouched.
 - Splash screen: GENKUB waves hello on the first visit of a browser session, then the page appears.
   It is skipped for visitors who prefer reduced motion. Add `?nosplash` to skip it, or `?splash=hold` to keep it open.
 - Home hero: NEXBOT follows the cursor. A still image shows while the 3D scene loads, or if WebGL is unavailable.
-- 3D scenes are served from `public/spline/`. Both are CC BY 4.0, and the footer credits their authors:
+- 3D robots are rendered with three.js (no Spline runtime, so no badge). Files are in `public/robots/`:
+  compressed glTF models (`nexbot.glb`, `genkub.glb`), matcap textures, NEXBOT's LED-face video and still posters.
+  The renderer, materials, animation loops and cursor-follow live in `components/v2/robot/engine.ts`;
+  `components/v2/robot-3d.tsx` lazy-loads it, pauses it off-screen and falls back to the poster without WebGL.
+- The robots are adapted from two CC BY 4.0 Spline community files, and the footer credits their authors:
   [NEXBOT](https://community.spline.design/file/615b9422-9985-43f6-8593-d7d7bc3b0be1) by aximoris and
   [GENKUB](https://community.spline.design/file/8cfb6748-f3dd-44dd-89fb-f46c7ab4186e) by kubrakgv.
-  Keep those credits if the scenes stay. The scenes were exported on Spline's free plan, so they show a
-  "Built with Spline" badge; removing it needs your own export from a paid Spline account.
+  Their geometry and motion were converted to glTF and the materials rebuilt in three.js. Keep the credits.
 
 ## Where content lives
 

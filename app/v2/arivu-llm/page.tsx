@@ -1,8 +1,8 @@
 import ArivuDemo from "@/components/v2/arivu-demo";
 import Cta from "@/components/v2/cta";
-import SplineScene from "@/components/v2/spline-scene";
+import Robot3D from "@/components/v2/robot-3d";
 import Image from "next/image";
-import Genkub from "@/public/spline/genkub-poster.webp";
+import Genkub from "@/public/robots/genkub-poster.webp";
 import { Arrow, Button, Check, Eyebrow, Glass, SectionHead, Stage } from "@/components/v2/ui";
 
 export const metadata = {
@@ -104,8 +104,8 @@ export default function ArivuPage() {
                 அ
               </p>
               {/* GENKUB, the greeting voice agent */}
-              <SplineScene
-                scene="/spline/genkub.splinecode"
+              <Robot3D
+                robot="genkub"
                 className="absolute inset-0"
                 poster={<Image src={Genkub} alt="" fill sizes="(min-width: 1024px) 40rem, 100vw" className="object-contain" />}
               />

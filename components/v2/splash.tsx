@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Mark from "@/public/brand/cube-mark.png";
-import SplineScene from "./spline-scene";
-import Genkub from "@/public/spline/genkub-poster.webp";
+import Robot3D from "./robot-3d";
+import Genkub from "@/public/robots/genkub-poster.webp";
 
 const KEY = "cubeai-splash-seen";
 const MIN_MS = 2800; // let the robot finish a wave
@@ -70,8 +70,8 @@ export default function Splash() {
       aria-label="Welcome to CubeAI Solutions"
     >
       <div className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(60%_50%_at_50%_45%,#fff,transparent)]" aria-hidden="true" />
-      <SplineScene
-        scene="/spline/genkub.splinecode"
+      <Robot3D
+        robot="genkub"
         eager
         onLoad={onRobot}
         className="h-[46vh] max-h-[440px] w-[min(92vw,560px)]"
